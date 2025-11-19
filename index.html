@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chandi N Pawar — Portfolio</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (icons) -->
+  <script src="https://kit.fontawesome.com/a81368914c.js" crossorigin="anonymous"></script>
+
+  <style>
+    /* -------------------------
+       Base
+    -------------------------*/
+    :root{
+      --bg: #071425;         /* darkest */
+      --panel: #081826;      /* card background */
+      --muted: #9fb7c7;
+      --accent: #39a7ff;
+      --glass: rgba(255,255,255,0.03);
+      --card-radius: 14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins",sans-serif;
+      background: linear-gradient(180deg, #031019 0%, #07202a 60%);
+      color:#e9f6ff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* -------------------------
+       NAV
+    -------------------------*/
+    .nav {
+      position:fixed;
+      top:18px;
+      left:50%;
+      transform:translateX(-50%);
+      width:92%;
+      max-width:1100px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 8px 30px rgba(3,19,30,0.6);
+      z-index:1000;
+      backdrop-filter: blur(6px);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .brand .logo {
+      width:44px;height:44px;border-radius:10px;
+      background: linear-gradient(135deg,var(--accent),#183b64);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:white;
+      box-shadow: 0 4px 16px rgba(57,167,255,0.12), inset 0 -6px 18px rgba(0,0,0,0.15);
+      font-size:18px;
+    }
+    .brand h3{margin:0;font-weight:600;letter-spacing:0.2px}
+    .nav-links{
+      display:flex;gap:18px;align-items:center;
+    }
+    .nav-links a{
+      color:var(--muted);
+      text-decoration:none;
+      font-size:14px;
+      padding:8px 12px;border-radius:8px;transition:all .18s ease;
+    }
+    .nav-links a:hover{color:var(--accent); transform:translateY(-2px)}
+    .nav-links a.active{color:var(--accent); background: rgba(57,167,255,0.04); border-radius:8px;}
+
+    /* -------------------------
+       Main layout
+    -------------------------*/
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+      padding:110px 24px 80px; /* top padding to allow nav */
+    }
+
+    /* HERO */
+    .hero{
+      display:flex;
+      gap:32px;
+      align-items:center;
+      justify-content:space-between;
+      padding:32px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.017), rgba(0,0,0,0.02));
+      border-radius: var(--card-radius);
+      border: 1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 18px 48px rgba(3,20,30,0.6);
+      overflow:hidden;
+    }
+    .hero-left{
+      flex:1;
+      min-width:260px;
+    }
+    .hero-left h1{
+      font-size:36px;margin:0 0 6px 0;line-height:1.05;
+    }
+    .hero-left h1 .name { color:var(--accent); }
+    .hero-left h2{ margin:0;font-size:18px;color:var(--accent);font-weight:600 }
+    .hero-left p{ color:var(--muted); margin-top:14px; max-width:50ch }
+    .hero-cta{ margin-top:18px; display:flex; gap:12px; flex-wrap:wrap; }
+
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:10px 18px;border-radius:999px;border: 1px solid rgba(255,255,255,0.04);
+      background:linear-gradient(90deg,var(--accent), #2b7bd9);
+      color:white;font-weight:600;cursor:pointer;text-decoration:none;
+      box-shadow: 0 8px 30px rgba(57,167,255,0.16);
+      transition:transform .18s;
+    }
+    .btn.secondary{
+      background:transparent;color:var(--accent);
+      border:1px solid rgba(57,167,255,0.14);
+      box-shadow:none;
+    }
+    .btn:hover{ transform:translateY(-3px) }
+
+    .socials{ margin-top:18px; display:flex; gap:14px; }
+    .socials a{ color:var(--muted); font-size:18px; text-decoration:none; transition:all .18s }
+    .socials a:hover{ color:var(--accent); transform:translateY(-3px) }
+
+    .hero-right{ width:320px; display:flex; justify-content:center; align-items:center; }
+    .portrait{
+      width:320px;height:420px;border-radius:22px; overflow:hidden;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+      position:relative; border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      display:flex;justify-content:center;align-items:center;
+    }
+    .portrait img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* -------------------------
+       Section card style (full dark)
+    -------------------------*/
+    section.card {
+      margin-top:28px;
+      padding:20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.03));
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 12px 40px rgba(3,20,30,0.55);
+    }
+
+    .section-title{
+      display:flex;align-items:center;gap:12px;margin-bottom:16px;
+    }
+    .section-title h3{ margin:0; font-size:16px; color:var(--accent); font-weight:700 }
+    .section-sub{ color:var(--muted); font-size:13px; margin-left:auto }
+
+    /* Layout two-column inside resume */
+    .resume-grid{
+      display:grid;
+      grid-template-columns: 1fr 320px;
+      gap:20px;
+      align-items:start;
+    }
+
+    /* Left column inside resume */
+    .resume-left p, .resume-left ul{ color:var(--muted); font-size:14px }
+    .resume-left ul{ padding-left:18px; margin-top:8px }
+    .key{
+      display:block;color:var(--muted); font-size:13px;margin:6px 0;
+    }
+
+    /* Right column box */
+    .info-box{
+      padding:14px;border-radius:10px;background:var(--panel);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .info-box h4{ margin:0 0 8px 0; color:var(--accent); font-size:14px }
+    .info-list{ color:var(--muted); font-size:13px; list-style:none; padding-left:0 }
+    .info-list li{ margin:8px 0 }
+
+    /* Biodata list style (clean lines) */
+    .data-row{
+      display:flex;gap:14px; padding:10px 0;border-bottom:1px dashed rgba(255,255,255,0.03);
+      align-items:flex-start;
+    }
+    .data-row .label{ color:var(--muted); width:150px; font-size:13px; font-weight:600 }
+    .data-row .value{ color:#dff3ff; font-size:13px; flex:1 }
+
+    /* Projects */
+    .projects-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:8px }
+    .project-card{
+      padding:14px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.012), rgba(0,0,0,0.03));
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .project-card h4{ margin:0 0 8px 0; color:var(--accent); font-size:15px }
+
+    /* Contact */
+    .contact-grid{ display:grid; grid-template-columns:1fr 340px; gap:18px; align-items:start }
+    .contact-card{ padding:16px;border-radius:10px;background:var(--panel) }
+
+    /* footer */
+    footer{ margin-top:40px; text-align:center; color:var(--muted); font-size:13px }
+
+    /* small screens */
+    @media (max-width:980px){
+      .hero{ flex-direction:column; padding:18px }
+      .hero-right{ width:100% }
+      .portrait{ width:260px;height:360px }
+      .resume-grid{ grid-template-columns: 1fr; }
+      .contact-grid{ grid-template-columns: 1fr }
+      .nav{ left:12px; transform:none; width:auto; right:12px; }
+    }
+    @media (max-width:480px){
+      .portrait{ width:220px;height:300px }
+      .brand h3{ display:none }
+    }
+
+    /* smooth scroll behavior for anchor links */
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <div class="nav" role="navigation" aria-label="Main Navigation">
+    <div class="brand">
+      <div class="logo">CN</div>
+      <div>
+        <h3 style="margin:0">Chandi N Pawar</h3>
+        <div style="font-size:12px;color:var(--muted)">Frontend Developer</div>
+      </div>
+    </div>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home" class="active">Home</a>
+      <a href="#resume">Resume</a>
+      <a href="#biodata">Biodata</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container">
+
+    <!-- HERO / HOME -->
+    <section id="home" class="hero" aria-label="Home">
+      <div class="hero-left">
+        <h1>Hello — I'm <span class="name">Chandi N Pawar</span></h1>
+        <h2>Frontend Developer</h2>
+        <p>
+          I am a passionate and detail-oriented frontend developer building
+          responsive, accessible, and modern web experiences. I focus on writing clean code,
+          improving UI/UX and continuously learning new technologies.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn" href="#contact"><i class="fas fa-paper-plane"></i> Hire Me</a>
+          <a class="btn secondary" href="#resume"><i class="fas fa-file-alt"></i> View Resume</a>
+        </div>
+
+        <div class="socials" aria-hidden="false" style="margin-top:12px">
+          <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <figure class="portrait" aria-hidden="false">
+          <!-- Replace profile.jpg with your actual photo file -->
+          <img src="profile1.jpg" alt="Chandi N Pawar Photo" onerror="this.style.objectFit='cover';this.src='https://via.placeholder.com/320x420?text=Profile'">
+        </figure>
+      </div>
+    </section>
+
+    <!-- RESUME SECTION (full dark style) -->
+    <section id="resume" class="card" aria-labelledby="resumeTitle">
+      <div class="section-title">
+        <h3 id="resumeTitle">Resume</h3>
+        <div class="section-sub">Downloadable / Printable friendly layout — dark theme</div>
+      </div>
+
+      <div class="resume-grid">
+        <!-- left: core resume -->
+        <div class="resume-left">
+          <p class="key"><strong>Contact</strong> — Mobile: <span style="color:#dff3ff">9900700633</span> · Email: <span style="color:#dff3ff">chandipawarn2004@gmail.com</span></p>
+
+          <h4 style="color:var(--accent); margin-top:8px">About Me</h4>
+          <p style="color:var(--muted)">
+            I am currently pursuing a Bachelor of Technology in Computer Science and Engineering (3rd year, Class of 2025).
+            I am deeply committed to leveraging my academic foundation and technical expertise to contribute meaningfully to the technology industry.
+            I have a strong passion for innovation and continuous learning, and I aim to further enhance my skills while pursuing opportunities that foster professional and personal growth.
+          </p>
+
+          <h4 style="color:var(--accent); margin-top:12px">Career Objective</h4>
+          <p style="color:var(--muted)">
+            A motivated and hardworking B.Tech IT fresher looking for a challenging role to apply skills, gain experience, and contribute to an organization's success.
+          </p>
+
+          <h4 style="color:var(--accent); margin-top:12px">Education</h4>
+          <ul style="color:var(--muted);">
+            <li>BE: East Point College of Engineering & Technology, Bengaluru — (Expected 2025)</li>
+            <li>Intermediate: New Baldwin Independent PU College, Bengaluru — 90.5%</li>
+            <li>Class 1–10: Narayana e-techno School, Bengaluru — 96.8%</li>
+          </ul>
+
+          <h4 style="color:var(--accent); margin-top:12px">Key Skills</h4>
+          <ul style="color:var(--muted);">
+            <li>Languages: C, C++, Java, HTML, CSS, JavaScript, Python</li>
+            <li>Databases: MySQL, PL/SQL, Oracle 11g</li>
+            <li>Operating Systems: Windows 10 / 11</li>
+            <li>Tools: Git, VS Code, Chrome DevTools</li>
+          </ul>
+
+          <h4 style="color:var(--accent); margin-top:12px">Strengths</h4>
+          <ul style="color:var(--muted);">
+            <li>Excellent communication skills</li>
+            <li>Ability to grasp new skills quickly</li>
+            <li>Hard working / disciplined</li>
+            <li>Strong subject knowledge</li>
+          </ul>
+
+          <h4 style="color:var(--accent); margin-top:12px">Academic Projects</h4>
+          <div style="color:var(--muted)">
+            <strong>AI Powered Tool for Combating Misinformation</strong>
+            <p style="margin:6px 0 10px 0;color:var(--muted)">
+              Team size: 4 · Front End: React Native, TypeScript, JavaScript · Back End: SQL
+              <br>
+              An AI-powered tool that automatically detects, analyzes, and flags misinformation across digital platforms using natural language processing and fact-checking algorithms. It helps users verify content credibility in real-time, promoting informed and trustworthy online communication.
+            </p>
+
+            <strong>Nokia Snake Gesture Control Project</strong>
+            <p style="margin:6px 0 10px 0;color:var(--muted)">
+              A modern take on the classic Snake game which uses gesture or camera controls to move the snake. The project demonstrates UI control alternatives and an interactive game experience.
+            </p>
+          </div>
+
+          <h4 style="color:var(--accent); margin-top:12px">Achievements</h4>
+          <ul style="color:var(--muted);">
+            <li>Participated in cultural events at school and college</li>
+            <li>Won third place in a 400m relay during college sports day</li>
+          </ul>
+
+          <h4 style="color:var(--accent); margin-top:12px">Hobbies</h4>
+          <p style="color:var(--muted)">Reading books, sketching, exploring UI design</p>
+        </div>
+
+        <!-- right: summary / quick info -->
+        <aside class="info-box" aria-label="Quick Info">
+          <h4>Personal Summary</h4>
+          <ul class="info-list">
+            <li><strong>Name:</strong> Chandi N Pawar</li>
+            <li><strong>DOB:</strong> 11-06-2004</li>
+            <li><strong>Gender:</strong> Female</li>
+            <li><strong>Languages:</strong> English, Hindi, Kannada, Marathi</li>
+            <li><strong>Address:</strong> Bengaluru, Karnataka</li>
+            <li><strong>LinkedIn:</strong> <a href="#" style="color:var(--accent);text-decoration:none">/in/your-link</a></li>
+          </ul>
+
+          <div style="height:12px"></div>
+          <h4>Quick Skills</h4>
+          <ul class="info-list">
+            <li>Frontend Development (HTML/CSS/JS)</li>
+            <li>Basic AI/ML knowledge</li>
+            <li>Database Fundamentals</li>
+          </ul>
+
+          <div style="height:12px"></div>
+          <h4>Contact</h4>
+          <ul class="info-list">
+            <li>Phone: 9900700633</li>
+            <li>Email: <a href="mailto:chandipawarn2004@gmail.com" style="color:var(--accent);text-decoration:none">chandipawarn2004@gmail.com</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BIODATA SECTION -->
+    <section id="biodata" class="card" aria-labelledby="biodataTitle">
+      <div class="section-title">
+        <h3 id="biodataTitle">Biodata</h3>
+        <div class="section-sub">Detailed personal & family information</div>
+      </div>
+
+      <!-- personal info rows -->
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <div style="flex:1; min-width:320px;">
+          <div class="data-row">
+            <div class="label">Name:</div>
+            <div class="value">Chandi N Pawar</div>
+          </div>
+          <div class="data-row">
+            <div class="label">Date of Birth:</div>
+            <div class="value">11-06-2004</div>
+          </div>
+          <div class="data-row">
+            <div class="label">Gender:</div>
+            <div class="value">Female</div>
+          </div>
+          <div class="data-row">
+            <div class="label">Marital Status:</div>
+            <div class="value">Unmarried</div>
+          </div>
+          <div class="data-row">
+            <div class="label">Nationality:</div>
+            <div class="value">Indian</div>
+          </div>
+          <div class="data-row">
+            <div class="label">Contact:</div>
+            <div class="value">9900700633</div>
+          </div>
+          <div class="data-row">
+            <div class="label">Email:</div>
+            <div class="value">chandipawarn2004@gmail.com</div>
+          </div>
+          <div class="data-row">
+            <div class="label">Permanent Address:</div>
+            <div class="value">Bengaluru, Karnataka</div>
+          </div>
+          <div class="data-row">
+            <div class="label">Present Address:</div>
+            <div class="value">Bengaluru, Karnataka</div>
+          </div>
+        </div>
+
+        <div style="flex:1; min-width:320px;">
+          <h4 style="color:var(--accent); margin-top:0">Family Details</h4>
+
+          <div class="data-row">
+            <div class="label">Father:</div>
+            <div class="value">Mr. Nagesh Rao M (Police)</div>
+          </div>
+          <div class="data-row">
+            <div class="label">Mother:</div>
+            <div class="value">Mrs. Rathna Bai (Housewife)</div>
+          </div>
+          <div class="data-row">
+            <div class="label">Sibling:</div>
+            <div class="value">Shaswath N Pawar (Studying PU)</div>
+          </div>
+
+          <h4 style="color:var(--accent); margin-top:12px">Education</h4>
+          <ul style="color:var(--muted); margin:0 0 6px 14px;">
+            <li>Class 1–10: Narayana e-techno School, Bengaluru — 96.8%</li>
+            <li>Class 11–12: New Baldwin Independent PU College, Bengaluru — 90.5%</li>
+            <li>B.E.: East Point College of Engineering & Technology, Bengaluru</li>
+          </ul>
+
+          <h4 style="color:var(--accent); margin-top:12px">Current Status</h4>
+          <p style="color:var(--muted)">3rd Year of Engineering</p>
+        </div>
+      </div>
+
+      <div style="margin-top:14px">
+        <a href="#home" style="color:var(--accent); text-decoration:none; font-size:13px;">
+          <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="card" aria-labelledby="projectsTitle">
+      <div class="section-title">
+        <h3 id="projectsTitle">Projects</h3>
+        <div class="section-sub">Selected academic projects</div>
+      </div>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <h4>AI Powered Tool for Combating Misinformation</h4>
+          <p style="color:var(--muted);font-size:14px">
+            Front End: React Native, TypeScript, JavaScript · Back End: SQL
+            <br><small style="color:var(--muted)">Detects and flags misinformation using NLP and fact-checking algorithms.</small>
+          </p>
+        </div>
+
+        <div class="project-card">
+          <h4>Nokia Snake Gesture Control</h4>
+          <p style="color:var(--muted);font-size:14px">
+            A gesture-controlled interactive version of the classic Snake game using camera/gesture inputs.
+          </p>
+        </div>
+
+        <div class="project-card">
+          <h4>Portfolio Website</h4>
+          <p style="color:var(--muted);font-size:14px">This portfolio — responsive, dark theme, single-page layout with smooth navigation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="card" aria-labelledby="contactTitle">
+      <div class="section-title">
+        <h3 id="contactTitle">Contact</h3>
+        <div class="section-sub">Get in touch</div>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <p style="color:var(--muted)">
+            I'm open to internship / project / placement opportunities. Drop a message and I will respond promptly.
+          </p>
+
+          <form id="contactForm" style="margin-top:14px" onsubmit="event.preventDefault(); alert('Thanks — message simulated (form not wired).');">
+            <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+              <input type="text" name="name" placeholder="Your name" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted)">
+              <input type="email" name="email" placeholder="Your email" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted)">
+            </div>
+            <textarea name="message" rows="4" placeholder="Message" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted)"></textarea>
+
+            <div style="margin-top:10px">
+              <button class="btn" type="submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="contact-card contact-card" style="padding:18px;">
+          <h4 style="margin-top:0;color:var(--accent)">Contact Details</h4>
+          <p style="color:var(--muted);margin:6px 0">Phone: <strong style="color:#dff3ff">9900700633</strong></p>
+          <p style="color:var(--muted);margin:6px 0">Email: <a href="mailto:chandipawarn2004@gmail.com" style="color:var(--accent);text-decoration:none">chandipawarn2004@gmail.com</a></p>
+          <p style="color:var(--muted);margin:6px 0">Location: Bengaluru, Karnataka</p>
+
+          <div style="height:12px"></div>
+          <h4 style="color:var(--accent)">Quick Links</h4>
+          <p style="color:var(--muted);margin:6px 0"><a href="#" style="color:var(--muted);text-decoration:none">LinkedIn</a> · <a href="#" style="color:var(--muted);text-decoration:none">GitHub</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 Chandi N Pawar · Built with HTML & CSS
+    </footer>
+
+  </main>
+
+  <script>
+    // Highlight active nav item based on scroll position
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const sections = [...document.querySelectorAll('main .card, main #home')];
+
+    function sectionPositions() {
+      return sections.map(s => {
+        const rect = s.getBoundingClientRect();
+        // Use pageYOffset + top to get offset top
+        return { el: s, top: window.pageYOffset + rect.top - 120 };
+      });
+    }
+
+    let positions = sectionPositions();
+
+    window.addEventListener('resize', () => { positions = sectionPositions(); });
+
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.pageYOffset;
+      let active;
+      for (let i = positions.length - 1; i >= 0; i--) {
+        if (scrollPos >= positions[i].top - 40) { active = positions[i].el; break; }
+      }
+      navLinks.forEach(a => a.classList.remove('active'));
+      if (active) {
+        const id = active.id || 'home';
+        const link = document.querySelector('.nav-links a[href="#' + id + '"]');
+        if (link) link.classList.add('active');
+      }
+    });
+
+    // Close note: smooth scrolling is handled by CSS scroll-behavior: smooth
+  </script>
+</body>
+</html> 
+
