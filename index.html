@@ -21,6 +21,7 @@
     }
 
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: "Poppins", sans-serif;
@@ -50,11 +51,19 @@
       z-index: 1000;
     }
 
-    .brand { display: flex; gap: 12px; align-items: center; }
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
     .logo {
-      width: 44px; height: 44px;
+      width: 44px;
+      height: 44px;
       background: linear-gradient(135deg, var(--accent), #124a7a);
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       border-radius: 12px;
       font-weight: 700;
     }
@@ -122,6 +131,7 @@
       font-weight: 600;
       border: none;
       transition: transform .2s ease;
+      margin-right: 10px;
     }
 
     .btn.secondary {
@@ -189,7 +199,6 @@
       border-radius: 14px;
       background: rgba(255,255,255,0.04);
       border: 1px solid rgba(255,255,255,0.06);
-      position: relative;
       transition: transform .3s ease, box-shadow .3s ease;
     }
 
@@ -198,8 +207,15 @@
       box-shadow: 0 0 30px rgba(57,167,255,0.25);
     }
 
-    .project-card h4 {
-      margin-top: 0;
+    .impact {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #b9dbff;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
     }
 
     /* ================= CONTACT ================= */
@@ -219,52 +235,58 @@
       color: var(--muted);
     }
 
+    /* ================= MOBILE ================= */
     @media (max-width: 900px) {
-      .hero { flex-direction: column; text-align: center; }
-      .portrait { margin: auto; }
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .portrait {
+        margin: auto;
+      }
     }
-    .impact {
-  margin-top: 6px;
-  font-size: 13px;
-  color: #b9dbff;
-}
-.muted {
-  color: var(--muted);
-  font-size: 14px;
-}
-@media (max-width: 768px) {
 
-  .nav {
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px;
-    border-radius: 20px;
-  }
+    @media (max-width: 768px) {
 
-  .brand {
-    justify-content: center;
-    text-align: center;
-  }
+      .nav {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+        border-radius: 20px;
+        position: sticky;
+        top: 10px;
+      }
 
-  .brand small {
-    display: block;
-    font-size: 12px;
-    line-height: 1.4;
-  }
+      .brand {
+        justify-content: center;
+        text-align: center;
+      }
 
-  .nav-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-  }
+      .brand small {
+        display: block;
+        font-size: 12px;
+        line-height: 1.4;
+      }
 
-  .nav-links a {
-    font-size: 13px;
-    padding: 6px 10px;
-  }
-}
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        max-width: 300px;
+      }
 
+      .nav-links a {
+        font-size: 13px;
+        padding: 6px 10px;
+      }
+
+      .hero-left .btn {
+        display: block;
+        margin: 10px auto;
+      }
+    }
 
   </style>
 </head>
@@ -277,16 +299,18 @@
       <div class="logo">CN</div>
       <div>
         <strong>Chandi N Pawar</strong><br>
-        <small style="color:var(--muted)">Software Engineer
-· Full-Stack Development | AI/ML </small>
+        <small style="color:var(--muted)">
+          Software Engineer · Full-Stack Development | AI/ML
+        </small>
       </div>
     </div>
+
     <div class="nav-links">
       <a href="#home" class="active">Home</a>
       <a href="chandi resume.pdf" target="_blank">Resume</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
-       <a href="https://www.linkedin.com/in/chandi-n-pawar?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">LinkedIn</a>
+      <a href="https://www.linkedin.com/in/chandi-n-pawar" target="_blank">LinkedIn</a>
       <a href="https://github.com/Chandi004" target="_blank">GitHub</a>
     </div>
   </div>
@@ -297,9 +321,10 @@
     <section id="home" class="hero">
       <div class="hero-left">
         <h1>Hello, I'm <span>Chandi</span></h1>
-        <h2>Software Engineer </h2>
+        <h2>Software Engineer</h2>
         <p>
-         I am a passionate and detail-oriented software engineer building scalable, responsive, and user-focused applications. I work across full-stack development and AI/ML, with a strong focus on clean code, problem-solving, and continuous learning.
+          I am a passionate and detail-oriented software engineer building scalable,
+          responsive, and user-focused applications across full-stack development and AI/ML.
         </p>
         <a class="btn" href="#contact">Contact Me</a>
         <a class="btn secondary" href="chandi resume.pdf" target="_blank">View Resume</a>
@@ -319,46 +344,26 @@
       <div class="projects-grid">
         <div class="project-card">
           <h4>AI Tool for Combating Misinformation</h4>
-          <p class="muted">
-            React Native · TypeScript · NLP-based verification system.
-            </p>
-            <p class="impact">
-  <strong>Impact:</strong> Achieved 78% accuracy on misinformation classification using NLP models.
-</p>
-            <div class="project-links">
-            <a href="https://github.com/Chandi004/veritas-app" target="_blank">GitHub</a>
-            <a href="https://drive.google.com/drive/folders/1zPmasfyFm9vnI4J0McEMGFW-MctAImFK?usp=drive_link">Screenshots</a>
-          </div>
+          <p class="muted">React Native · TypeScript · NLP-based verification system</p>
+          <p class="impact">
+            <strong>Impact:</strong> Achieved 78% accuracy on misinformation classification.
+          </p>
         </div>
 
         <div class="project-card">
           <h4>Nokia Snake (Gesture Control)</h4>
-          <p>
-            Camera-based gesture interaction for classic game mechanics.
-          </p>
+          <p class="muted">Camera-based gesture interaction</p>
           <p class="impact">
-  <strong>Impact:</strong> Enabled real-time gesture control with ~200ms response latency.
-</p>
-
-          <div class="project-links">
-            <a href="https://github.com/Chandi004/Nokia-snake-gesture-control" target="_blank">GitHub</a>
-            <a href="https://drive.google.com/drive/folders/1pOyUo-99tJboKJRZ4Dtj1N6tYSMsRulF?usp=drive_link">Demo</a>
-          </div>
+            <strong>Impact:</strong> Real-time gesture control with ~200ms latency.
+          </p>
         </div>
 
         <div class="project-card">
           <h4>Multimodal Emotion Recognition</h4>
-          <p>
-            CNN + Transformer-based emotion fusion from face, voice, and text.
-          </p>
+          <p class="muted">CNN + Transformer emotion fusion</p>
           <p class="impact">
-  <strong>Impact:</strong> Improved emotion recognition accuracy by ~10% using multimodal fusion.
-</p>
-
-          <div class="project-links">
-            <a href="https://github.com/Chandi004/multimodal-emotion-recognition" target="_blank">GitHub</a>
-            <a href="https://drive.google.com/drive/folders/1Bt3JTViPNK9IDX4TCupcssUIGNlYlwaT?usp=drive_link">Screenshots</a>
-          </div>
+            <strong>Impact:</strong> Improved accuracy by ~10% via multimodal fusion.
+          </p>
         </div>
       </div>
     </section>
@@ -371,7 +376,6 @@
 
       <div class="contact-card">
         <p>Email: <strong>chandipawarn2004@gmail.com</strong></p>
-        
         <p>Location: Bengaluru, India</p>
       </div>
     </section>
